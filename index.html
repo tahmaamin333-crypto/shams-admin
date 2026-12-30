@@ -30,6 +30,15 @@ td input{width:132px;text-align:center;font-variant-numeric:tabular-nums;directi
 .err{background:#fdeaea;color:#9c2626;display:block}
 .login{max-width:420px;margin:40px auto;text-align:center}
 .chg{background:#fff6dd}
+@media (max-width:560px){
+  #table{overflow:visible}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border-top:1px solid var(--line);padding:10px 0}
+  tr:first-child{border-top:0}
+  th{display:none}
+  td{border:0;padding:2px 0;white-space:normal;text-align:right}
+  td input{width:100%;max-width:none;text-align:right;font-size:17px;padding:12px}
+}
 </style>
 </head>
 <body>
@@ -70,7 +79,7 @@ function draw(){
     if(q && ((p.name||'')+' '+(p.model||'')).toLowerCase().indexOf(q)<0) return;
     html+='<tr><td>'+esc(p.name)+'<div class="muted" style="font-size:12px">'+esc(p.fam||'')+'</div></td>'+
       '<td class="muted" style="direction:ltr;font-size:12px">'+esc(p.model)+'</td>'+
-      '<td><input type="number" inputmode="numeric" data-i="'+i+'" value="'+(p.price==null?'':p.price)+'" placeholder="—"></td></tr>';
+      '<td><input type="number" inputmode="numeric" data-i="'+i+'" value="'+(p.price==null?'':p.price)+'" placeholder="السعر"></td></tr>';
   });
   html+='</table>';
   $('#table').innerHTML=html;
